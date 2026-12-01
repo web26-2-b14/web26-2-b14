@@ -1,15 +1,16 @@
-
-/* =================================
-   KBO BASEBALL - Main Design
-   ================================= */
+/* ==========================================
+   KBO BASEBALL - 전체 디자인
+   ========================================== */
 
 :root {
     --navy: #10264b;
     --navy-light: #1b3d70;
     --blue: #2459a9;
     --red: #d73545;
+
     --bg: #f3f5f8;
     --white: #ffffff;
+
     --text: #202a39;
     --muted: #788395;
     --line: #e3e7ee;
@@ -21,7 +22,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 95px;
 }
 
 body {
@@ -32,23 +33,31 @@ body {
     line-height: 1.6;
 }
 
-/* 상단 헤더 */
+
+/* ==========================================
+   상단 헤더
+   ========================================== */
 
 header {
-    background: var(--navy);
-    color: var(--white);
-    padding: 0 6%;
     min-height: 78px;
+    padding: 0 6%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
+
+    background: var(--navy);
+    color: white;
+
     border-bottom: 4px solid var(--red);
 }
 
-header h1 {
-    margin: 0;
+.site-logo {
+    color: white;
+    text-decoration: none;
+
     font-size: 25px;
     font-weight: 900;
     letter-spacing: 1.5px;
@@ -62,11 +71,14 @@ nav {
 }
 
 nav a {
+    padding: 27px 14px;
+
     color: #e8edf7;
     text-decoration: none;
+
     font-size: 14px;
     font-weight: 700;
-    padding: 27px 14px;
+
     transition: background 0.2s, color 0.2s;
 }
 
@@ -75,7 +87,10 @@ nav a:hover {
     background: var(--navy-light);
 }
 
-/* 전체 콘텐츠 */
+
+/* ==========================================
+   전체 콘텐츠
+   ========================================== */
 
 main {
     width: min(1200px, 92%);
@@ -83,252 +98,448 @@ main {
 }
 
 section {
-    margin-bottom: 36px;
+    margin-bottom: 42px;
 }
 
-section > h2 {
-    font-size: 22px;
-    font-weight: 800;
-    margin: 0 0 18px;
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 3px 0 8px;
     padding-left: 13px;
+
     border-left: 5px solid var(--red);
-    line-height: 1.3;
+
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 900;
+    line-height: 1.35;
 }
 
-/* 메인 소개 영역 */
+.section-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.section-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-count {
+    padding: 7px 12px;
+
+    background: #e9eef7;
+    border-radius: 4px;
+
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   메인 소개 영역
+   ========================================== */
 
 .welcome {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(120deg, #10264b, #28538d);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    min-height: 280px;
+    padding: 42px 45px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #10264b,
+            #28538d
+        );
+
     color: white;
-    padding: 42px 38px;
-    border-radius: 5px;
-    margin-bottom: 36px;
+    border-radius: 6px;
+
     box-shadow: 0 8px 24px #10264b1a;
 }
 
-.welcome h2 {
-    font-size: clamp(25px, 4vw, 36px);
-    line-height: 1.3;
-    margin: 0 0 12px;
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    display: block;
+    margin-bottom: 15px;
+
+    color: #b9cbea;
+    font-size: 11px;
     font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.welcome h2 {
+    margin: 0 0 15px;
+
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 900;
+    line-height: 1.35;
 }
 
 .welcome p {
+    margin: 0 0 23px;
+
     color: #dce6f5;
-    margin: 0;
     font-size: 15px;
 }
 
-/* 구단 카드 */
+.welcome-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 11px 17px;
+
+    background: white;
+    border-radius: 4px;
+
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+
+    transition: transform 0.2s;
+}
+
+.welcome-button:hover {
+    transform: translateY(-2px);
+}
+
+.welcome-mark {
+    width: 185px;
+    height: 185px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #ffffff50;
+    border-radius: 50%;
+
+    color: white;
+    opacity: 0.85;
+}
+
+.welcome-mark span {
+    font-size: 43px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.welcome-mark strong {
+    font-size: 23px;
+}
+
+.welcome-mark small {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   KBO 구단 카드
+   ========================================== */
 
 .team-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
 }
 
 .team-card {
-    background: var(--white);
-    padding: 20px 16px;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--blue);
+    --team-color: #18345e;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 16px 0;
+
+    background: white;
+
+    border: 1px solid #e1e6ed;
+    border-top: 4px solid var(--team-color);
     border-radius: 5px;
-    box-shadow: 0 2px 7px #14274408;
-    transition: transform 0.2s, box-shadow 0.2s;
+
+    color: var(--text);
+    text-decoration: none;
+
+    box-shadow: 0 2px 8px #10264b0a;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
 }
 
 .team-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px #14274414;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #10264b18;
 }
 
-.team-card h3 {
-    color: var(--navy);
+.team-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.team-city {
+    color: #788395;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.team-arrow {
+    color: #9aa4b2;
     font-size: 17px;
-    line-height: 1.4;
-    margin: 0 0 7px;
-    word-break: keep-all;
 }
 
-.team-card p {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 0;
+
+/* 구단 로고 */
+
+.team-logo {
+    height: 100px;
+    margin: 10px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--team-color);
+    text-align: center;
 }
 
-/* 경기 일정과 순위표 */
+.team-logo img {
+    display: block;
 
-.table-wrap {
     width: 100%;
-    overflow-x: auto;
+    height: 90px;
+
+    object-fit: contain;
+}
+
+.team-logo-fallback {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 90px;
+    height: 75px;
+
+    color: var(--team-color);
+
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+
+/* 구단 이름 */
+
+.team-card-info {
+    padding-bottom: 14px;
+    text-align: center;
+}
+
+.team-card-info h3 {
+    margin: 0;
+
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.team-card-info p {
+    margin: 4px 0 0;
+
+    color: #8993a2;
+    font-size: 12px;
+}
+
+
+/* 구단 성적 */
+
+.team-record {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    padding: 12px 0;
+
+    border-top: 1px solid #edf0f4;
+    border-bottom: 1px solid #edf0f4;
+
+    text-align: center;
+}
+
+.team-record div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.team-record span {
+    color: #8993a2;
+    font-size: 11px;
+}
+
+.team-record strong {
+    color: #25344d;
+    font-size: 15px;
+}
+
+
+/* 승률 */
+
+.team-winrate {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 0;
+}
+
+.team-winrate span {
+    color: #788395;
+    font-size: 12px;
+}
+
+.team-winrate strong {
+    color: var(--team-color);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+
+/* 카드 하단 */
+
+.team-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: auto -16px 0;
+    padding: 11px 16px;
+
+    background: #f6f8fb;
+    border-top: 1px solid #edf0f4;
+
+    color: #53647c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   경기 일정 요약
+   ========================================== */
+
+.schedule-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 14px;
+    padding: 15px 18px;
+
     background: white;
     border: 1px solid var(--line);
     border-radius: 5px;
-    box-shadow: 0 2px 8px #14274408;
-}
 
-table {
-    width: 100%;
-    min-width: 650px;
-    border-collapse: collapse;
-    text-align: center;
+    color: var(--navy);
     font-size: 14px;
-    background: white;
 }
 
-thead {
-    background: #edf1f7;
-    color: var(--navy);
+.schedule-summary-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
 }
 
-th {
-    font-weight: 800;
-    padding: 16px 12px;
-    border-bottom: 2px solid #d5dce7;
-    white-space: nowrap;
+.schedule-summary-info > strong {
+    font-size: 15px;
+    font-weight: 900;
 }
 
-td {
-    padding: 15px 12px;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-}
-
-tbody tr:last-child td {
-    border-bottom: none;
-}
-
-tbody tr:hover {
-    background: #f5f8fd;
-}
-
-.team-name {
-    font-weight: 800;
-    color: var(--navy);
-}
-
-/* 경기 상태 */
-
-.status {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 3px;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.done {
-    background: #e2f4e9;
-    color: #237547;
-}
-
-.waiting {
-    background: #fff1d7;
-    color: #8d5b00;
-}
-
-/* 안내 문구 */
-
-.notice {
-    margin: 12px 2px 0;
+.schedule-summary-info span {
     color: var(--muted);
-    font-size: 12px;
-}
-
-/* 하단 */
-
-footer {
-    background: var(--navy);
-    color: #dce4f1;
-    text-align: center;
-    padding: 25px 16px;
     font-size: 13px;
 }
 
-/* 태블릿 */
-
-@media (max-width: 900px) {
-    header {
-        padding: 18px 4%;
-    }
-
-    nav a {
-        padding: 10px;
-    }
-
-    .team-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+.schedule-summary-info b {
+    color: var(--navy);
 }
 
-/* 휴대폰 */
-
-@media (max-width: 560px) {
-    header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    nav {
-        width: 100%;
-        gap: 2px;
-    }
-
-    nav a {
-        padding: 9px 10px;
-        font-size: 13px;
-    }
-
-    main {
-        width: 94%;
-        margin-top: 18px;
-    }
-
-    .welcome {
-        padding: 30px 22px;
-    }
-
-    .welcome p {
-        font-size: 14px;
-    }
-
-    .team-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .team-card {
-        padding: 16px 12px;
-    }
-
-    .team-card h3 {
-        font-size: 15px;
-    }
-
-    section > h2 {
-        font-size: 20px;
-    }
-
-    th,
-    td {
-        padding: 12px 10px;
-    }
+.schedule-summary form {
+    margin: 0;
 }
+
+.refresh-button {
+    min-height: 38px;
+    padding: 8px 14px;
+
+    border: 1px solid var(--blue);
+    border-radius: 4px;
+
+    background: var(--blue);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.refresh-button:hover {
+    background: var(--navy);
+}
+
+
+/* ==========================================
+   일정 검색 필터
+   ========================================== */
 
 .schedule-filter {
     display: flex;
-    align-items: end;
-    gap: 14px;
+    align-items: flex-end;
     flex-wrap: wrap;
+    gap: 14px;
+
     padding: 20px;
     margin-bottom: 16px;
+
     background: white;
     border: 1px solid var(--line);
     border-radius: 5px;
@@ -348,27 +559,35 @@ footer {
 
 .filter-field input,
 .filter-field select {
+    min-width: 180px;
     min-height: 42px;
-    min-width: 190px;
+
     padding: 8px 10px;
+
     background: white;
     border: 1px solid #cbd3df;
     border-radius: 4px;
+
     color: var(--text);
     font: inherit;
 }
 
 .filter-button,
 .reset-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
     min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     padding: 9px 18px;
+
     border-radius: 4px;
+
     font-size: 14px;
     font-weight: 800;
     text-decoration: none;
+
     cursor: pointer;
 }
 
@@ -384,11 +603,662 @@ footer {
 
 .reset-button {
     border: 1px solid var(--line);
-    color: var(--navy);
     background: #f5f7fa;
+    color: var(--navy);
 }
 
+
+/* ==========================================
+   표 공통 디자인
+   ========================================== */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    box-shadow: 0 2px 8px #14274408;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    background: white;
+    text-align: center;
+    font-size: 14px;
+}
+
+thead {
+    background: #edf1f7;
+    color: var(--navy);
+}
+
+th {
+    padding: 16px 12px;
+
+    border-bottom: 2px solid #d5dce7;
+
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid var(--line);
+
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f5f8fd;
+}
+
+.team-name {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.team-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.team-name a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+.game-score {
+    color: var(--navy);
+    font-weight: 900;
+}
+
+
+/* ==========================================
+   순위표
+   ========================================== */
+
+.ranking-table {
+    min-width: 600px;
+}
+
+.rank-number {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.rank-winrate {
+    color: var(--blue);
+    font-weight: 900;
+}
+
+
+/* ==========================================
+   경기 상태
+   ========================================== */
+
+.status {
+    display: inline-block;
+
+    padding: 4px 10px;
+
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.done {
+    background: #e2f4e9;
+    color: #237547;
+}
+
+.waiting {
+    background: #fff1d7;
+    color: #8d5b00;
+}
+
+.cancelled {
+    background: #fce8e8;
+    color: #a52828;
+}
+
+.missing {
+    background: #edf0f4;
+    color: #586579;
+}
+
+
+/* ==========================================
+   알림 및 검색 결과 없음
+   ========================================== */
+
+.alert {
+    margin: 0 0 14px;
+    padding: 12px 15px;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.alert.success {
+    background: #e2f4e9;
+    color: #237547;
+}
+
+.alert.error {
+    background: #fff1d7;
+    color: #8d5b00;
+}
+
+.empty-state {
+    padding: 30px 18px;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+.empty-state strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--navy);
+}
+
+.empty-state p {
+    margin: 0;
+}
+
+.notice {
+    margin: 12px 2px 0;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   구단 상세 페이지
+   ========================================== */
+
+.team-detail-hero {
+    --team-color: var(--navy);
+
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    padding: 32px;
+    margin-bottom: 35px;
+
+    background: white;
+
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--team-color);
+    border-radius: 5px;
+
+    box-shadow: 0 3px 12px #1427440a;
+}
+
+
+/* 상세 페이지 로고 */
+
+.team-detail-logo {
+    width: 150px;
+    height: 130px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-detail-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.team-detail-fallback {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 100px;
+
+    color: var(--team-color);
+    font-size: 27px;
+    font-weight: 900;
+    text-align: center;
+}
+
+
+/* 상세 페이지 구단 정보 */
+
+.team-detail-heading {
+    flex: 1;
+}
+
+.team-detail-label {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.team-detail-heading h2 {
+    margin: 5px 0;
+
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.team-detail-heading p {
+    margin: 3px 0;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.team-detail-heading .stadium-name {
+    margin-top: 10px;
+
+    color: var(--navy);
+    font-weight: 700;
+}
+
+
+/* 순위 표시 */
+
+.team-rank-box {
+    min-width: 115px;
+    padding: 18px;
+
+    background: #f3f6fb;
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+.team-rank-box span {
+    display: block;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.team-rank-box strong {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 900;
+}
+
+
+/* 상세 페이지 성적 */
+
+.detail-section {
+    margin-bottom: 38px;
+}
+
+.detail-record-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.detail-record-card {
+    min-height: 115px;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+}
+
+.detail-record-card span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.detail-record-card strong {
+    margin-top: 8px;
+
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.detail-record-card .record-win {
+    color: #237547;
+}
+
+.detail-record-card .record-loss {
+    color: #d73545;
+}
+
+.detail-record-card.highlight {
+    background: #edf3fc;
+    border-color: #cbd9ef;
+}
+
+.detail-record-card.highlight strong {
+    color: var(--blue);
+}
+
+
+/* 상세 페이지 경기 */
+
+.detail-game-summary {
+    margin-bottom: 12px;
+    padding: 13px 16px;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.detail-game-summary strong {
+    color: var(--navy);
+}
+
+.detail-game-table {
+    min-width: 750px;
+}
+
+.detail-score {
+    color: var(--navy);
+    font-weight: 900;
+}
+
+
+/* 홈 / 원정 */
+
+.home-label,
+.away-label {
+    display: inline-block;
+
+    padding: 4px 9px;
+
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.home-label {
+    background: #e7effc;
+    color: #2459a9;
+}
+
+.away-label {
+    background: #f1eafa;
+    color: #7042a0;
+}
+
+
+/* 상세 페이지 경기 결과 */
+
+.detail-result {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.detail-result.win {
+    background: #e2f4e9;
+    color: #237547;
+}
+
+.detail-result.loss {
+    background: #fce8e8;
+    color: #a52828;
+}
+
+.detail-result.draw {
+    background: #edf0f4;
+    color: #586579;
+}
+
+.detail-result.cancelled {
+    background: #fce8e8;
+    color: #a52828;
+}
+
+.detail-result.waiting {
+    background: #fff1d7;
+    color: #8d5b00;
+}
+
+.detail-result.missing {
+    background: #edf0f4;
+    color: #586579;
+}
+
+
+/* 뒤로 가기 */
+
+.detail-back {
+    margin: 30px 0;
+}
+
+.detail-back a {
+    display: inline-block;
+
+    padding: 12px 18px;
+
+    background: var(--navy);
+    border-radius: 4px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.detail-back a:hover {
+    background: var(--blue);
+}
+
+
+/* ==========================================
+   하단
+   ========================================== */
+
+footer {
+    padding: 25px 16px;
+
+    background: var(--navy);
+    color: #dce4f1;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+footer strong {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+footer p {
+    margin: 5px 0 0;
+    color: #b9c7dc;
+}
+
+
+/* ==========================================
+   태블릿
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 16px 4%;
+    }
+
+    nav a {
+        padding: 10px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .detail-record-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   모바일
+   ========================================== */
+
 @media (max-width: 560px) {
+
+    html {
+        scroll-padding-top: 125px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .site-logo {
+        font-size: 23px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 2px;
+    }
+
+    nav a {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    main {
+        width: 94%;
+        margin-top: 18px;
+    }
+
+    .welcome {
+        min-height: 0;
+        padding: 30px 22px;
+    }
+
+    .welcome h2 {
+        font-size: 27px;
+    }
+
+    .welcome p {
+        font-size: 14px;
+    }
+
+    .welcome-mark {
+        display: none;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .team-card {
+        padding: 14px 12px 0;
+    }
+
+    .team-logo {
+        height: 75px;
+    }
+
+    .team-logo img {
+        height: 70px;
+    }
+
+    .team-logo-fallback {
+        font-size: 21px;
+    }
+
+    .team-card-info h3 {
+        font-size: 15px;
+    }
+
+    .team-record {
+        padding: 10px 0;
+    }
+
+    .team-record strong {
+        font-size: 13px;
+    }
+
+    .team-card-bottom {
+        margin-left: -12px;
+        margin-right: -12px;
+        padding: 10px 12px;
+    }
+
+    .team-winrate strong {
+        font-size: 16px;
+    }
+
+    .schedule-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .schedule-summary-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
     .schedule-filter {
         align-items: stretch;
         flex-direction: column;
@@ -399,4 +1269,277 @@ footer {
         width: 100%;
         min-width: 0;
     }
+
+    .filter-button,
+    .reset-button {
+        width: 100%;
+    }
+
+    .team-detail-hero {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 22px;
+    }
+
+    .team-detail-logo {
+        width: 95px;
+        height: 95px;
+    }
+
+    .team-detail-heading h2 {
+        font-size: 23px;
+    }
+
+    .team-rank-box {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 12px 16px;
+    }
+
+    .team-rank-box strong {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .detail-record-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-record-card.highlight {
+        grid-column: span 2;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+    }
+
+}
+
+/* ==========================================
+   구단 소개 (상세 페이지)
+   ========================================== */
+
+.club-intro {
+    --team-color: var(--navy);
+
+    padding: 24px 26px;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--team-color);
+    border-radius: 5px;
+}
+
+.club-intro-text {
+    margin: 0 0 20px;
+
+    color: var(--text);
+    font-size: 15px;
+}
+
+.club-info-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    margin: 0;
+}
+
+.club-info-list div {
+    padding: 13px 15px;
+
+    background: #f6f8fb;
+    border-radius: 4px;
+}
+
+.club-info-list .wide {
+    grid-column: 1 / -1;
+}
+
+.club-info-list dt {
+    margin-bottom: 4px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.club-info-list dd {
+    margin: 0;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+@media (max-width: 900px) {
+    .club-info-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .club-intro {
+        padding: 18px;
+    }
+}
+/* ==========================================
+   구단 소개 (상세 페이지)
+   ========================================== */
+
+.club-intro {
+    --team-color: var(--navy);
+
+    padding: 24px 26px;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--team-color);
+    border-radius: 5px;
+}
+
+.club-intro-text {
+    margin: 0 0 20px;
+
+    color: var(--text);
+    font-size: 15px;
+}
+
+.club-info-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    margin: 0;
+}
+
+.club-info-list div {
+    padding: 13px 15px;
+
+    background: #f6f8fb;
+    border-radius: 4px;
+}
+
+.club-info-list .wide {
+    grid-column: 1 / -1;
+}
+
+.club-info-list dt {
+    margin-bottom: 4px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.club-info-list dd {
+    margin: 0;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+@media (max-width: 900px) {
+    .club-info-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .club-intro {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   순위표 확장 / 페이지 이동
+   ========================================== */
+
+.ranking-table {
+    min-width: 800px;
+}
+
+.streak {
+    font-weight: 800;
+}
+
+.streak.win {
+    color: #237547;
+}
+
+.streak.loss {
+    color: #d73545;
+}
+
+.pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 14px;
+}
+
+.pagination-info {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.pagination-info b {
+    color: var(--navy);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pagination a,
+.pagination .page-current,
+.pagination .page-gap {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.pagination a {
+    background: white;
+    border: 1px solid var(--line);
+    color: var(--navy);
+}
+
+.pagination a:hover {
+    background: #edf1f7;
+}
+
+.pagination .page-current {
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    color: white;
+}
+
+.pagination .page-gap {
+    color: var(--muted);
 }

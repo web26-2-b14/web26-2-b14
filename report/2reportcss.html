@@ -165,10 +165,62 @@
             color: #6C6C6C;
         }
     </style>
-    <script></script>
-    <script></script>
 </head>
 <body>
-    
+    <div id="page-wrapper">
+        <!-- 헤더 영역 -->
+        <header id="main-header">
+            <hgroup>
+                <h1 class="master-title">HTML5 & CSS3 Basic</h1>
+                <h2 class="master-description">웹 퍼블리싱 기본 레이아웃 연습</h2>
+            </hgroup>
+        </header>
+
+        <!-- 네비게이션 영역 -->
+        <nav id="main-navigation">
+            <div class="pull-left">
+                <ul class="outer-menu">
+                    <li class="outer-menu-item">
+                        <a href="#" class="menu-title">메뉴 1</a>
+                    </li>
+                    <li class="outer-menu-item">
+                        <a href="#" class="menu-title">메뉴 2</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="pull-right">
+                <form class="search-bar">
+                    <input type="text" class="input-search" placeholder="검색어 입력">
+                    <input type="submit" class="input-search-submit" value="검색">
+                </form>
+            </div>
+        </nav>
+
+        <!-- 본문 콘텐츠 영역 -->
+        <div id="content">
+            <section id="main-section">
+                <article>
+                    <div class="article-header">
+                        <h1 class="article-title">첫 번째 게시글 제목</h1>
+                        <p class="article-date">2026-03-30</p>
+                    </div>
+                    <div class="article-body">
+                        <p>여기에 본문 내용이 들어갑니다. 스타일 시트가 정상적으로 적용되었는지 확인해보세요.</p>
+                    </div>
+                </article>
+            </section>
+            
+            <aside id="main-aside">
+                <div class="aside-list">
+                    <h3>카테고리</h3>
+                    <ul>
+                        <li><a href="#">HTML</a></li>
+                        <li><a href="#">CSS</a></li>
+                        <li><a href="#">JavaScript</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
 </body>
 </html>

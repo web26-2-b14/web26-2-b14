@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JavaScript Basic</title>
+    <script>
+       
+        //함수를 선언합니다
+        function callTenTimes(callback){
+            //10회 반복합니다.
+            for (let i = 0; i < 10; i++) {
+                callback();//매개변수로 전달된 함수를 호출함.
+            }
+        }
+        //변수를 선언함
+        let fun = function () {
+            alert('함수 호출');
+        }
+        //함수를 호출함
+        callTenTime(fun);
+
+  
+
+    </script>
 </head>
 <body>
     <h2>콜백 함수: 매개변수로 전달되는 함수</h2> 
