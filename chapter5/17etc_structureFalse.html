@@ -7,7 +7,8 @@
     <style>
         li>a:first-child {
             color: red;
-        }
+        } /*올바른 수정:첫번째 a태그에만 빨간 색을 적용하기.
+        li:first-child>a{color:red}*/
     </style>
 </head>
 
@@ -15,10 +16,8 @@
     <ul>
         <li><a href="#">주의사항</a></li>
         <li><a href="#">주의사항</a></li>
-        <li>
-            <a href="#">주의사항</a>
-            <a href="#">주의사항</a>
-        </li>
+        <li><a href="#">주의사항</a></li>
+        <li><a href="#">주의사항</a></li>
         <li><a href="#">주의사항</a></li>
     </ul>
 </body>
