@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>야구 응원가 원곡 찾기</title>
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            /* ===== 교재의 hover(): 풀다운 메뉴 (이벤트 종류에 세지 않음) =====
+               선택자: .outer-menu-item (상단 메뉴 한 칸)
+               화면 변화: 마우스를 올리면 안의 .inner-menu가 보이고, 벗어나면 사라짐 */
+            $('.outer-menu-item').hover(function () {
+                $(this).find('.inner-menu').show();
+            }, function () {
+                $(this).find('.inner-menu').hide();
+            });
+
+            /* ===== 공통 함수: 검색어 + 분위기 두 조건을 함께 적용 ===== */
+            function applyFilter() {
+                var keyword = $('#searchInput').val().trim().toLowerCase(); // 입력값 읽기
+                var mood = $('#moodSelect').val();                          // 선택값 읽기
+                var shown = 0;
+
+                $('#songList .song-item').each(function () {
+                    var $item = $(this);
+                    // 곡명과 가수 칸만 검사 ("원곡 가수:" 라벨이나 분위기 태그는 제외)
+                    var text = ($item.find('.song-title').text() + ' ' + $item.find('.song-artist').text()).toLowerCase();
+                    var okKeyword = text.indexOf(keyword) !== -1;
+                    var okMood = (mood === 'all') || ($item.attr('data-mood') === mood);
+
+                    if (okKeyword && okMood) { $item.show(); shown++; }
+                    else { $item.hide(); }
+                });
+
+                $('#resultCount').text(shown);       // "검색 결과 N곡" 갱신
+                $('#emptyMsg').toggle(shown === 0);  // 결과가 없으면 안내 문구 표시
+            }
+
+            // 찜 개수와 사이드바 찜 목록을 다시 계산하는 함수
+            function updateWish() {
+                var $on = $('#songList .wish-btn.on');
+                $('#wishCount').text($on.length);
+                $('#wishNames').empty();
+                $on.each(function () {
+                    var name = $(this).closest('.song-item').find('.song-title').text();
+                    $('#wishNames').append($('<li>').text(name));   // .text()라서 입력한 글이 HTML로 해석되지 않음
+                });
+            }
+
+            /* ① input — 곡명 입력 시 검색
+               선택자: #searchInput (상단 내비게이션 검색창, <input type="text">)
+               화면 변화: 입력할 때마다 곡명·가수에 검색어가 없는 .song-item이 숨겨지고
+                          "검색 결과 N곡" 숫자가 바뀜. 지우면 목록이 다시 전부 나타남 */
+            $('#searchInput').on('input', applyFilter);
+
+            /* ①-2 submit — 검색창의 [검색] 버튼(또는 Enter)을 눌러도 페이지가 새로고침되지 않게 막음
+               선택자: #searchForm (검색 <form>)  /  화면 변화: 목록 위치(#songs)로 이동하며 같은 필터 적용 */
+            $('#searchForm').on('submit', function (e) {
+                e.preventDefault();
+                applyFilter();
+                location.hash = '#songs';
+            });
+
+            /* ② change — 분위기 선택 시 목록 분류
+               선택자: #moodSelect (본문의 분위기 드롭다운, <select>)
+               화면 변화: data-mood 값이 선택한 분위기와 같은 곡만 남음 (검색어와 함께 적용) */
+            $('#moodSelect').on('change', applyFilter);
+
+            /* ③ click — 찜 버튼 클릭 시 찜 개수 변경
+               선택자: #songList 에 위임, 실제 대상은 .wish-btn (각 곡의 찜 <button>)
+               위임을 쓰는 이유: 제보로 나중에 추가된 곡의 버튼도 같은 코드로 동작하게 하려고
+               화면 변화: 버튼이 "♥ 찜 완료"(분홍색)와 "♡ 찜"으로 번갈아 바뀌고,
+                          사이드바 "찜한 곡 N곡"과 곡명 목록이 갱신됨 */
+            $('#songList').on('click', '.wish-btn', function () {
+                $(this).toggleClass('on');
+                $(this).text($(this).hasClass('on') ? '♥ 찜 완료' : '♡ 찜');
+                updateWish();
+            });
+
+            /* ③-2 click — 풀다운 메뉴의 분위기 항목 클릭 시 분위기 선택 (click은 1종으로 계산)
+               선택자: .mood-link (.inner-menu 안의 <a>)
+               화면 변화: #moodSelect 값이 바뀌고 목록이 분류됨 */
+            $('.mood-link').on('click', function () {
+                $('#moodSelect').val($(this).attr('data-mood')).trigger('change');
+                $(this).closest('.inner-menu').hide();
+            });
+
+            /* ④ submit — 원곡 제보 글 등록 (빈 값·잘못된 입력 검사)
+               선택자: #reportForm (제보 <form>)  /  읽는 값: #newTitle, #newArtist, #newMood
+               화면 변화: 오류면 #formMsg에 빨간 안내 문구만 표시하고 등록하지 않음.
+                          통과하면 곡 목록 맨 아래에 새 .song-item을 추가하고 초록 안내를 표시 */
+            $('#reportForm').on('submit', function (e) {
+                e.preventDefault();                          // 폼 제출로 페이지가 새로고침되는 것을 막음
+
+                var title = $('#newTitle').val().trim();     // 앞뒤 공백 제거
+                var artist = $('#newArtist').val().trim();
+                var mood = $('#newMood').val();
+                var hasLetter = /[가-힣a-zA-Z]/;             // 한글 또는 영문이 하나라도 있는지
+
+                function fail(msg) { $('#formMsg').attr('class', 'error').text(msg); }
+
+                if (title === '' || artist === '') { return fail('곡명과 가수를 모두 입력해 주세요. (공백만 입력은 안 돼요)'); }
+                if (title.length < 2 || title.length > 30) { return fail('곡명은 2~30자로 입력해 주세요.'); }
+                if (!hasLetter.test(title) || !hasLetter.test(artist)) { return fail('숫자나 기호만으로는 등록할 수 없어요. 한글 또는 영문을 포함해 주세요.'); }
+                if (mood === '') { return fail('분위기를 선택해 주세요.'); }
+
+                var duplicated = false;
+                $('#songList .song-title').each(function () {
+                    if ($(this).text().toLowerCase() === title.toLowerCase()) { duplicated = true; }
+                });
+                if (duplicated) { return fail('이미 목록에 있는 곡이에요.'); }
+
+                // 모든 검사 통과: .text()로 글자를 넣어서 <b> 같은 입력도 그대로 글자로 보이게 함
+                var $li = $('<li class="song-item">').attr('data-mood', mood);
+                var $info = $('<div>')
+                    .append($('<span class="song-title">').text(title))
+                    .append($('<span class="tag">').text(mood))
+                    .append($('<div class="song-meta">').text('원곡 가수: ').append($('<span class="song-artist">').text(artist)));
+                $li.append($info).append('<button class="wish-btn" type="button">♡ 찜</button>');
+                $('#songList').append($li);
+
+                $('#formMsg').attr('class', 'ok').text('등록 완료: ' + title + ' — ' + artist);
+                this.reset();        // 입력칸 비우기
+                applyFilter();       // 검색 결과 개수 갱신
+            });
+
+            applyFilter();   // 처음 화면의 "검색 결과 N곡"을 계산
+        });
+    </script>
+    <style>
+        * {
+            margin: 0; padding: 0;
+            font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+        }
+
+        a { text-decoration: none; }
+
+        li { list-style: none; }
+    </style>
+    <!-- 기본 클래스 -->
+    <style>
+        .pull-left { float: left; }
+        .pull-right { float: right; }
+    </style>
+    <!-- 2. 페이지 구성 -->
+    <style>
+        body {
+            width: 960px; margin: 0 auto;
+            background: #E6E6E6;
+        }
+
+        #page-wrapper {
+            background: white;
+            margin: 40px 0; padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+        }
+    </style>
+    <!-- 3. 헤더 구성 -->
+    <style>
+        #main-header { padding: 40px 50px; }
+
+        .master-title {
+            font-size: 30px;
+            color: #181818;
+        }
+        .master-description {
+            font-size: 15px; font-weight: 500;
+            color: #383838;
+        }
+    </style>
+    <!-- 4. 내비게이션 및 풀다운 메뉴 구성 -->
+    <style>
+        #main-navigation {
+            border-top: 1px solid #C8C8C8;
+            border-bottom: 1px solid #C8C8C8;
+            margin-bottom: 20px;
+            height: 40px;
+        }
+
+        .outer-menu-item {
+            float: left;
+            position: relative;
+        }
+        .outer-menu-item:hover {
+            background: black;
+            color: white;
+        }
+
+        .menu-title {
+            display: block;
+            height: 30px; line-height: 30px;
+            text-align: center;
+            padding: 5px 20px;
+        }
+
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 40px; left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(5, 5, 5, 0.9);
+            z-index: 1000;
+            text-align: center;
+        }
+        .inner-menu-item > a {
+            display: block;
+            padding: 5px 10px;
+            color: black;
+        }
+        .inner-menu-item > a:hover {
+            background: black;
+            color: white;
+        }
+    </style>
+    <!-- 5. 검색 양식 (내비게이션 내부 검색) -->
+    <style>
+        .search-bar {
+            height: 26px;
+            padding: 7px;
+        }
+
+        .input-search {
+            display: block;
+            float: left;
+            background-color: #FFFFFF;
+            border: 1px solid #CCCCCC;
+            border-radius: 15px 0 0 15px;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+            width: 180px; height: 24px;
+            padding: 0 0 0 10px;
+            font-size: 12px;
+            color: #555555;
+        }
+        .input-search:focus {
+            border-color: rgba(82, 168, 236, 0.8);
+            outline: 0;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+        }
+        .input-search-submit {
+            display: block;
+            float: left;
+            width: 50px; height: 26px;
+            border-radius: 0 15px 15px 0;
+            border: 1px solid #CCCCCC;
+            margin-left: -1px;
+            vertical-align: top;
+            display: inline-block;
+        }
+    </style>
+    <!-- 6. 본문 추가(중앙 내용) -->
+    <style>
+        /* body 태그의 너비: 960px */
+        /* #page-wrapper 태그의 padding 속성으로 내용을 너비는 920px */
+        #content { overflow: hidden; }
+
+        #main-section {
+            float: left;
+            width: 710px;
+        }
+
+        #main-aside {
+            float: right;
+            width: 200px;
+        }
+    </style>
+    <!-- 6. 본문 추가(본문 포스트) -->
+    <style>
+        article {
+            padding: 0 10px 20px 10px;
+            border-bottom: 1px solid #C8C8C8;
+        }
+
+        .article-header { padding: 20px 0; }
+        .article-title {
+            font-size: 25px;
+            font-weight: 500;
+            padding-bottom: 10px;
+        }
+        .article-date { font-size: 13px; }
+        .article-body { font-size: 14px; }
+    </style>
+    <!-- 6. 본문 추가(사이드 메뉴) -->
+    <style>
+        .aside-list { padding: 10px 0 30px 0; }
+        .aside-list > h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .aside-list li a {
+            margin-left: 8px;
+            font-size: 13px;
+            color: #6C6C6C;
+        }
+        .aside-list li { font-size: 13px; color: #6C6C6C; margin-left: 8px; }
+        .wish-total { font-size: 28px; font-weight: 800; color: #e91e63; padding: 6px 0; }
+    </style>
+    <!-- 7. 내 주제 기능(곡 목록, 찜, 제보 폼) -->
+    <style>
+        .controls { margin-bottom: 12px; }
+        .controls select, .form-row input[type=text], .form-row select {
+            padding: 8px 10px; border: 1px solid #CCCCCC; border-radius: 5px; font-size: 14px; background: #fff;
+        }
+        .status { font-size: 13px; color: #555; margin-bottom: 8px; }
+
+        #songList { margin: 0; padding: 0; }
+        .song-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: #FAFAFA; border: 1px solid #E6E6E6; border-radius: 6px;
+            padding: 10px 14px; margin-bottom: 8px;
+        }
+        .song-title { font-weight: 700; font-size: 15px; }
+        .tag { font-size: 12px; background: #E6E6E6; color: #181818; border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
+        .song-meta { font-size: 13px; color: #666; margin-top: 3px; }
+        .wish-btn {
+            border: 1px solid #e91e63; background: #fff; color: #c2185b;
+            border-radius: 15px; padding: 6px 12px; cursor: pointer; font-size: 13px; white-space: nowrap;
+        }
+        .wish-btn.on { background: #e91e63; color: #fff; }
+        #emptyMsg { display: none; text-align: center; color: #888; padding: 16px 0; }
+
+        .form-row { margin-bottom: 10px; }
+        .form-row label { display: block; font-size: 13px; color: #555; margin-bottom: 4px; }
+        .form-row input[type=text] { width: 300px; }
+        .submit-btn { background: black; color: #fff; border: 0; border-radius: 5px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+        #formMsg { margin-top: 10px; font-size: 13px; min-height: 18px; }
+        #formMsg.error { color: #c62828; }
+        #formMsg.ok { color: #2e7d32; }
+    </style>
+</head>
+
+<body>
+    <!--전체를 감싸는 태그-->
+    <div id="page-wrapper">
+        <!--헤더-->
+        <header id="main-header">
+            <hgroup>
+                <h1 class="master-title">⚾ 야구 응원가 원곡 찾기</h1>
+                <h2 class="master-description">응원가로 들은 그 노래, 원곡이 뭘까? 곡명이나 가수로 찾아보세요.</h2>
+            </hgroup>
+        </header>
+        <!--내비게이션-->
+        <nav id="main-navigation">
+            <div class="pull-left">
+                <ul class="outer-menu">
+                    <li class="outer-menu-item">
+                        <span class="menu-title">분위기별 보기</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#songs" class="mood-link" data-mood="all">전체</a></li>
+                            <li class="inner-menu-item"><a href="#songs" class="mood-link" data-mood="신나는">신나는</a></li>
+                            <li class="inner-menu-item"><a href="#songs" class="mood-link" data-mood="떼창">떼창</a></li>
+                            <li class="inner-menu-item"><a href="#songs" class="mood-link" data-mood="웅장">웅장</a></li>
+                            <li class="inner-menu-item"><a href="#songs" class="mood-link" data-mood="감성">감성</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title">바로가기</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#songs">원곡 목록</a></li>
+                            <li class="inner-menu-item"><a href="#report">원곡 제보</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title">사용법</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#guide">이용 안내</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="pull-right">
+                <div class="search-bar">
+                    <form id="searchForm">
+                        <input type="text" id="searchInput" class="input-search" placeholder="곡명 또는 가수 입력">
+                        <input type="submit" class="input-search-submit" value="검색">
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <!--본문-->
+        <div id="content">
+            <!--본문 좌측 영역-->
+            <section id="main-section">
+                <article id="songs">
+                    <div class="article-header">
+                        <h1 class="article-title">응원가 원곡 목록</h1>
+                        <p class="article-date">2026년 12월 02일</p>
+                    </div>
+                    <div class="article-body">
+                        <div class="controls">
+                            <select id="moodSelect">
+                                <option value="all">분위기: 전체</option>
+                                <option value="신나는">신나는</option>
+                                <option value="떼창">떼창</option>
+                                <option value="웅장">웅장</option>
+                                <option value="감성">감성</option>
+                            </select>
+                        </div>
+                        <div class="status">검색 결과 <strong id="resultCount">0</strong>곡</div>
+
+                        <!-- 샘플 데이터: 곡명·가수·분위기 분류는 예시이므로 실제 사용 전 확인하세요 -->
+                        <ul id="songList">
+                            <li class="song-item" data-mood="감성">
+                                <div><span class="song-title">돌아와요 부산항에</span><span class="tag">감성</span><div class="song-meta">원곡 가수: <span class="song-artist">조용필</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="떼창">
+                                <div><span class="song-title">부산 갈매기</span><span class="tag">떼창</span><div class="song-meta">원곡 가수: <span class="song-artist">문성재</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="웅장">
+                                <div><span class="song-title">Seven Nation Army</span><span class="tag">웅장</span><div class="song-meta">원곡 가수: <span class="song-artist">The White Stripes</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="웅장">
+                                <div><span class="song-title">We Will Rock You</span><span class="tag">웅장</span><div class="song-meta">원곡 가수: <span class="song-artist">Queen</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="신나는">
+                                <div><span class="song-title">아모르파티</span><span class="tag">신나는</span><div class="song-meta">원곡 가수: <span class="song-artist">김연자</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="웅장">
+                                <div><span class="song-title">아! 대한민국</span><span class="tag">웅장</span><div class="song-meta">원곡 가수: <span class="song-artist">정수라</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="신나는">
+                                <div><span class="song-title">순정</span><span class="tag">신나는</span><div class="song-meta">원곡 가수: <span class="song-artist">코요태</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="신나는">
+                                <div><span class="song-title">Y.M.C.A.</span><span class="tag">신나는</span><div class="song-meta">원곡 가수: <span class="song-artist">Village People</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="떼창">
+                                <div><span class="song-title">Sweet Caroline</span><span class="tag">떼창</span><div class="song-meta">원곡 가수: <span class="song-artist">Neil Diamond</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                            <li class="song-item" data-mood="신나는">
+                                <div><span class="song-title">챔피언</span><span class="tag">신나는</span><div class="song-meta">원곡 가수: <span class="song-artist">싸이</span></div></div>
+                                <button class="wish-btn" type="button">♡ 찜</button>
+                            </li>
+                        </ul>
+                        <p id="emptyMsg">조건에 맞는 곡이 없어요.</p>
+                    </div>
+                </article>
+                <article id="report">
+                    <div class="article-header">
+                        <h1 class="article-title">내가 아는 응원가 원곡 제보하기</h1>
+                        <p class="article-date">곡명·가수·분위기를 적어 목록에 추가해 보세요.</p>
+                    </div>
+                    <div class="article-body">
+                        <form id="reportForm" novalidate>
+                            <div class="form-row">
+                                <label for="newTitle">곡명 (2~30자)</label>
+                                <input type="text" id="newTitle" placeholder="예: 연애혁명">
+                            </div>
+                            <div class="form-row">
+                                <label for="newArtist">원곡 가수</label>
+                                <input type="text" id="newArtist" placeholder="예: 로제">
+                            </div>
+                            <div class="form-row">
+                                <label for="newMood">분위기</label>
+                                <select id="newMood">
+                                    <option value="">분위기를 선택하세요</option>
+                                    <option value="신나는">신나는</option>
+                                    <option value="떼창">떼창</option>
+                                    <option value="웅장">웅장</option>
+                                    <option value="감성">감성</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="submit-btn">제보 등록</button>
+                            <div id="formMsg"></div>
+                        </form>
+                    </div>
+                </article>
+            </section>
+            <!--본문 우측 영역-->
+            <aside id="main-aside">
+                <div class="aside-list">
+                    <h3>❤ 내 찜 목록</h3>
+                    <p class="wish-total"><span id="wishCount">0</span>곡</p>
+                    <ul id="wishNames"></ul>
+                </div>
+                <div class="aside-list" id="guide">
+                    <h3>이용 안내</h3>
+                    <ul>
+                        <li>곡명·가수를 입력하면 바로 검색돼요.</li>
+                        <li>분위기를 고르면 그 곡만 보여요.</li>
+                        <li>찜을 누르면 개수가 바뀌어요.</li>
+                        <li>모르는 원곡은 제보해 보세요.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+        <!--푸터-->
+        <footer id="main-footer">
+            <a href="#">야구 응원가 원곡 찾기</a>
+        </footer>
+    </div>
+</body>
+
+</html>
